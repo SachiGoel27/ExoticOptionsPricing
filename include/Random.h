@@ -1,7 +1,4 @@
-/*
-interface for random numbers
-*/
-
+// interface for random numbers
 
 #ifndef RANDOM_H // ensure that RANDOM_H is only defined once across muliple classes
 #define RANDOM_H

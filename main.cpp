@@ -1,23 +1,24 @@
 #include <iostream>
+#include <vector>
 #include "Random.h"
+#include "Stochastic.h"
 
 int main() {
-    GaussianRNG rng(12345); // Fixed seed for testing
+    GaussianRNG rng(41);
+    GBM model(0.05, 0.2); // 5% drift, 20% volatility
     
-    double sum = 0;
-    int iterations = 1000000;
+    double S = 100.0;     // Starting price
+    double T = 1.0;       // 1 year
+    int steps = 252;      // Trading days in a year
+    double dt = T / steps;
 
-    for(int i = 0; i < iterations; ++i) {
-        sum += rng.next();
-    }
+    std::cout << "Day 0: " << S << std::endl;
 
-    // The average of 1 million N(0,1) samples should be very close to 0
-    std::cout << "Mean of 1M samples: " << sum / iterations << std::endl;
-
-    if (std::abs(sum / iterations) < 0.01) {
-        std::cout << "TEST PASSED: Mean is close to 0." << std::endl;
-    } else {
-        std::cout << "TEST FAILED: Mean is too far from 0." << std::endl;
+    for (int i = 1; i <= steps; ++i) {
+        S = model.evolve(S, dt, rng.next());
+        if (i % 20 == 0) { // Print every 20 days to see the "path"
+            std::cout << "Day " << i << ": " << S << std::endl;
+        }
     }
 
     return 0;

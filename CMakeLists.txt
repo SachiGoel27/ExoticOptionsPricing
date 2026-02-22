@@ -10,4 +10,5 @@ include_directories(include)
 add_executable(QuantEngine 
     main.cpp 
     src/Random.cpp
+    src/Stochastic.cpp
 )
